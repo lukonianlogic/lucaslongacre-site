@@ -7,6 +7,7 @@ export type LiveEpisode = {
   date: string;
   description: string;
   image?: string;
+  isArticle: boolean;
 };
 
 const TAG_URL = "https://www.signalandnoise.ai/resources/tags/lucas-longacre";
@@ -75,6 +76,8 @@ async function readPost(url: string): Promise<(LiveEpisode & { published: string
       : "",
     description: shorten(meta(html, "og:description")),
     image: meta(html, "og:image") || undefined,
+    // Interviews embed a video and written articles don't.
+    isArticle: !/youtube\.com\/(embed|watch)|youtu\.be\/|i\.ytimg\.com\/vi\//.test(html),
   };
 }
 

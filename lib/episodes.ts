@@ -8,6 +8,7 @@ export type Episode = {
   description: string;
   url: string;
   thumbnail?: string;
+  isArticle?: boolean;
 };
 
 export async function getEpisodes(): Promise<Episode[]> {
@@ -22,6 +23,7 @@ export async function getEpisodes(): Promise<Episode[]> {
     date: ep.date,
     description: ep.description,
     url: ep.url,
+    isArticle: "isArticle" in ep ? ep.isArticle : false,
     thumbnail:
       ("image" in ep ? ep.image : undefined) ??
       (ep.videoId ? `https://i.ytimg.com/vi/${ep.videoId}/hqdefault.jpg` : undefined),
@@ -33,6 +35,7 @@ export async function getEpisodes(): Promise<Episode[]> {
     description: ep.description,
     url: ep.url,
     thumbnail: ep.image,
+    isArticle: ep.isArticle,
   }));
 
   return [...fresh, ...curated];

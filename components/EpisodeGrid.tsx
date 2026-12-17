@@ -25,11 +25,13 @@ export default function EpisodeGrid({ episodes }: { episodes: Episode[] }) {
                 } transition-transform duration-300 group-hover:scale-105`}
                 sizes="(min-width: 640px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/30">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-sm">
-                  <div className="ml-0.5 h-0 w-0 border-y-8 border-l-[14px] border-y-transparent border-l-black" />
+              {!ep.isArticle && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/30">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-sm">
+                    <div className="ml-0.5 h-0 w-0 border-y-8 border-l-[14px] border-y-transparent border-l-black" />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           ) : null}
 

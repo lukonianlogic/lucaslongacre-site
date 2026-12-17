@@ -494,9 +494,10 @@ export const podcastEpisodes = [
     description:
       "AI is accelerating market research, but its future depends just as much on human judgment, empathy and data quality.",
     url: "https://www.signalandnoise.ai/post/five-takeaways-from-tmre-2026-the-state-of-market-research-and-where-the-industry-is-headed",
+    isArticle: true,
     videoId: undefined as string | undefined,
     image:
-      "https://static.wixstatic.com/media/868b7c_f9fe9c6da8474482920f66ded59da8a1~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/868b7c_f9fe9c6da8474482920f66ded59da8a1~mv2.png" as
+      "https://static.wixstatic.com/media/868b7c_f9fe9c6da8474482920f66ded59da8a1~mv2.png/v1/fill/w_1536,h_1024,al_c,q_90/868b7c_f9fe9c6da8474482920f66ded59da8a1~mv2.png" as
         | string
         | undefined,
   },
@@ -507,6 +508,7 @@ export const podcastEpisodes = [
     description:
       "AI is making it possible to replace clunky dashboards, spreadsheets, and repetitive workflows with purpose-built internal applications, and why the next frontier of enterprise AI may be teams building software around how they actually work.",
     url: "https://www.signalandnoise.ai/post/internal-tools-are-the-next-frontier-of-ai",
+    isArticle: true,
     videoId: undefined as string | undefined,
     image:
       "https://static.wixstatic.com/media/868b7c_f240b53541ce421488535f959d7b2922~mv2.png/v1/fill/w_1000,h_669,al_c,q_90,usm_0.66_1.00_0.01/868b7c_f240b53541ce421488535f959d7b2922~mv2.png" as
