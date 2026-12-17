@@ -9,83 +9,90 @@ export type LiveEpisode = {
   image?: string;
 };
 
+const TAG_URL = "https://www.signalandnoise.ai/resources/tags/lucas-longacre";
 const FEED_URL = "https://www.signalandnoise.ai/blog-feed.xml";
-const MAX_AUTHOR_CHECKS = 6;
+const REVALIDATE = { next: { revalidate: 3600 } };
 
-// The Wix blog behind Signal & Noise mixes several hosts and shows into one
-// feed with no reliable per-item author field in the RSS itself. Fast path:
-// his name is often right in the title. Slow path: posts tagged "Executive
-// Voices" but without his name in the title (e.g. article-style posts) get
-// their individual page fetched to check the JSON-LD byline instead. This is
-// a forward-looking check: infrequent posts age out of Wix's ~20-item feed
-// window, so it won't backfill history, only catch new ones going forward.
-function titleMentionsLucas(title: string): boolean {
-  return title.includes("Lucas Longacre");
-}
-
-async function pageBylineIsLucas(url: string): Promise<boolean> {
+// Signal & Noise is a Wix blog that mixes several hosts into one site. Its tag
+// page for Lucas lists their posts long after they leave the RSS feed, which only
+// holds the 20 newest, so the feed is just a backstop for a post that names them
+// but has not been tagged yet.
+async function fetchText(url: string): Promise<string> {
   try {
-    const res = await fetch(url, { next: { revalidate: 3600 } });
-    if (!res.ok) return false;
-    const html = await res.text();
-    return /"author":\{"@type":"Person","name":"Lucas Longacre"\}/.test(html);
+    const res = await fetch(url, REVALIDATE);
+    return res.ok ? await res.text() : "";
   } catch {
-    return false;
+    return "";
   }
 }
 
-function categories(item: Record<string, unknown>): string[] {
-  const raw = item.category;
-  if (!raw) return [];
-  return Array.isArray(raw) ? (raw as string[]) : [raw as string];
+async function taggedUrls(): Promise<string[]> {
+  const html = await fetchText(TAG_URL);
+  const links = html.matchAll(/href="(https:\/\/www\.signalandnoise\.ai\/post\/[^"]+)"/g);
+  return Array.from(links, (match) => match[1]);
 }
 
-export async function getLiveExecutiveVoicesEpisodes(): Promise<LiveEpisode[]> {
+async function feedUrls(): Promise<string[]> {
+  const xml = await fetchText(FEED_URL);
+  if (!xml) return [];
+
   try {
-    const res = await fetch(FEED_URL, { next: { revalidate: 3600 } });
-    if (!res.ok) return [];
-
-    const xml = await res.text();
-    const parser = new XMLParser({ ignoreAttributes: false });
-    const feed = parser.parse(xml);
-
-    const items = feed?.rss?.channel?.item;
-    if (!items) return [];
-
+    const feed = new XMLParser({ ignoreAttributes: false }).parse(xml);
+    const items = feed?.rss?.channel?.item ?? [];
     const list: Record<string, unknown>[] = Array.isArray(items) ? items : [items];
 
-    let authorChecksUsed = 0;
-    const matches: Record<string, unknown>[] = [];
-    for (const item of list) {
-      const title = typeof item.title === "string" ? item.title : "";
-      if (!title) continue;
-
-      if (titleMentionsLucas(title)) {
-        matches.push(item);
-        continue;
-      }
-
-      const isExecutiveVoices = categories(item).includes("Executive Voices");
-      const url = typeof item.link === "string" ? item.link : "";
-      if (isExecutiveVoices && url && authorChecksUsed < MAX_AUTHOR_CHECKS) {
-        authorChecksUsed++;
-        if (await pageBylineIsLucas(url)) matches.push(item);
-      }
-    }
-
-    return matches.map((item) => ({
-      title: stripHtml((item.title as string) ?? ""),
-      url: (item.link as string) ?? "",
-      date: item.pubDate
-        ? new Date(item.pubDate as string).toLocaleDateString("en-US", {
-            month: "long",
-            year: "numeric",
-          })
-        : "",
-      description: stripHtml((item.description as string) ?? "").slice(0, 180),
-      image: (item.enclosure as Record<string, string> | undefined)?.["@_url"],
-    }));
+    return list
+      .filter((item) => `${item.title} ${item.description}`.includes("Lucas Longacre"))
+      .map((item) => item.link)
+      .filter((link): link is string => typeof link === "string");
   } catch {
     return [];
   }
+}
+
+function meta(html: string, property: string): string {
+  const match = html.match(new RegExp(`<meta property="${property}" content="([^"]*)"`));
+  return stripHtml(match?.[1] ?? "");
+}
+
+function shorten(text: string, max = 200): string {
+  return text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max))}…`;
+}
+
+async function readPost(url: string): Promise<(LiveEpisode & { published: string }) | null> {
+  const html = await fetchText(url);
+  const title = meta(html, "og:title");
+  if (!title) return null;
+
+  const published = html.match(/"datePublished":"([^"]+)"/)?.[1] ?? "";
+
+  return {
+    title,
+    url,
+    published,
+    date: published
+      ? new Date(published).toLocaleDateString("en-US", { month: "long", year: "numeric" })
+      : "",
+    description: shorten(meta(html, "og:description")),
+    image: meta(html, "og:image") || undefined,
+  };
+}
+
+/** Lucas's Signal & Noise posts that are not already pinned, newest first. */
+export async function getLiveExecutiveVoicesEpisodes(
+  pinnedUrls: string[],
+): Promise<LiveEpisode[]> {
+  const [fromFeed, fromTag] = await Promise.all([feedUrls(), taggedUrls()]);
+  const pinned = new Set(pinnedUrls.map((url) => decodeURI(url)));
+  const fresh = new Map(
+    [...fromFeed, ...fromTag]
+      .map((url) => [decodeURI(url), url] as const)
+      .filter(([key]) => !pinned.has(key)),
+  );
+
+  const posts = await Promise.all(Array.from(fresh.values(), readPost));
+
+  return posts
+    .filter((post) => post !== null)
+    .sort((a, b) => b.published.localeCompare(a.published));
 }

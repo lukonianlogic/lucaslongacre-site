@@ -18,7 +18,11 @@ export default function EpisodeGrid({ episodes }: { episodes: Episode[] }) {
                 src={ep.thumbnail}
                 alt={ep.title}
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                // Signal & Noise artwork is mostly square with text to the
+                // edges, so show all of it. Video stills can be cropped.
+                className={`${
+                  ep.thumbnail.includes("wixstatic.com") ? "object-contain" : "object-cover"
+                } transition-transform duration-300 group-hover:scale-105`}
                 sizes="(min-width: 640px) 33vw, 100vw"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/30">

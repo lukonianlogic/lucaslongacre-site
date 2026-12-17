@@ -436,6 +436,71 @@ export const testimonials: Testimonial[] = [
 
 export const podcastEpisodes = [
   {
+    title: "AI Governance & the Next Generation of Enterprise IT",
+    guest: "with Barry Angell, Juriba",
+    date: "December 2026",
+    description:
+      "What's real in enterprise AI, why trust has to come before autonomy, and what happens when you automate a broken process.",
+    url: "https://www.signalandnoise.ai/post/ai-governance-the-next-generation-of-enterprise-it-barry-angell-on-what-s-real-in-ai-the-new-ga",
+    videoId: undefined as string | undefined,
+    image:
+      "https://static.wixstatic.com/media/868b7c_5025fc38d10e449a8a882c2c1273a468~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/868b7c_5025fc38d10e449a8a882c2c1273a468~mv2.png" as
+        | string
+        | undefined,
+  },
+  {
+    title: "Decision-Ready or Not? Validating Synthetic Data",
+    guest: "with Tracy Adams (ARF) and Keith Smith (MSI)",
+    date: "November 2026",
+    description:
+      "Live from TMRE 2026: why validation should scale with decision risk, and why critical thinking is the researcher's secret weapon.",
+    url: "https://www.signalandnoise.ai/post/decision-ready-or-not-tracy-adams-on-how-to-validate-synthetic-data-live-at-tmre-2026",
+    videoId: undefined as string | undefined,
+    image:
+      "https://static.wixstatic.com/media/868b7c_0f27f545cedc478392f1816d5172d804~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/868b7c_0f27f545cedc478392f1816d5172d804~mv2.png" as
+        | string
+        | undefined,
+  },
+  {
+    title: "Safeguarding Truth in Insights: Outsmarting AI Fraud",
+    guest: "with Christopher Barnes, Escalent",
+    date: "November 2026",
+    description:
+      "Live from TMRE 2026: AI-powered fraud, deepfake respondents, and why human validation matters more than ever.",
+    url: "https://www.signalandnoise.ai/post/safeguarding-truth-in-insights-christopher-barnes-on-outsmarting-al-fraud-in-market-research-live",
+    videoId: undefined as string | undefined,
+    image:
+      "https://static.wixstatic.com/media/868b7c_622faf6a94934516b7478e10e2c89130~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/868b7c_622faf6a94934516b7478e10e2c89130~mv2.png" as
+        | string
+        | undefined,
+  },
+  {
+    title: "Fast, Wrong, or Both? Using AI in Advertising",
+    guest: "with Dr. Thomas Ramsøy, Neurons",
+    date: "November 2026",
+    description:
+      "Live from TMRE 2026: why brand memory has collapsed, and how neuroscience and predictive AI can help make ads that work.",
+    url: "https://www.signalandnoise.ai/post/fast-wrong-or-both-dr-thomas-ramsøy-on-using-ai-in-advertising-tmre-2026",
+    videoId: undefined as string | undefined,
+    image:
+      "https://static.wixstatic.com/media/868b7c_10aac8bc700d4a5593438f6005403ac3~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/868b7c_10aac8bc700d4a5593438f6005403ac3~mv2.png" as
+        | string
+        | undefined,
+  },
+  {
+    title: "Five Takeaways from TMRE 2026",
+    guest: "",
+    date: "October 2026",
+    description:
+      "AI is accelerating market research, but its future depends just as much on human judgment, empathy and data quality.",
+    url: "https://www.signalandnoise.ai/post/five-takeaways-from-tmre-2026-the-state-of-market-research-and-where-the-industry-is-headed",
+    videoId: undefined as string | undefined,
+    image:
+      "https://static.wixstatic.com/media/868b7c_f9fe9c6da8474482920f66ded59da8a1~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/868b7c_f9fe9c6da8474482920f66ded59da8a1~mv2.png" as
+        | string
+        | undefined,
+  },
+  {
     title: "Internal Tools Are the Next Frontier of AI",
     guest: "",
     date: "August 2026",
@@ -464,7 +529,7 @@ export const podcastEpisodes = [
   {
     title: "Structure the Ambiguity: Product, AI, and the Real Work of Building",
     guest: "with Zach Grumet",
-    date: "March 25",
+    date: "March 2026",
     description:
       "How product leaders \"own the mess\" — turning vague signals into structured problems, and how AI-assisted prototyping is compressing product timelines.",
     url: "https://www.signalandnoise.ai/post/structure-the-ambiguity-lucas-longacre-zach-grumet-on-product-ai-and-the-real-work-of-building",
@@ -473,9 +538,10 @@ export const podcastEpisodes = [
   {
     title: "Beyond the Stack",
     guest: "with Viktor Williamson",
-    date: "",
+    date: "May 2026",
     description: "A conversation on what actually matters beyond your tech stack when building AI products.",
     url: "https://www.youtube.com/watch?v=iH6une2ANas",
+    postUrl: "https://www.signalandnoise.ai/post/beyond-the-stack-with-lucas-longacre-viktor-williamson",
     videoId: "iH6une2ANas",
   },
   {

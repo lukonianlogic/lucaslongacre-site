@@ -11,7 +11,10 @@ export type Episode = {
 };
 
 export async function getEpisodes(): Promise<Episode[]> {
-  const liveEpisodes = await getLiveExecutiveVoicesEpisodes();
+  const pinnedUrls = podcastEpisodes.flatMap((ep) =>
+    "postUrl" in ep && ep.postUrl ? [ep.url, ep.postUrl] : [ep.url],
+  );
+  const liveEpisodes = await getLiveExecutiveVoicesEpisodes(pinnedUrls);
 
   const curated: Episode[] = podcastEpisodes.map((ep) => ({
     title: ep.title,
@@ -24,16 +27,13 @@ export async function getEpisodes(): Promise<Episode[]> {
       (ep.videoId ? `https://i.ytimg.com/vi/${ep.videoId}/hqdefault.jpg` : undefined),
   }));
 
-  const known = new Set(curated.map((c) => c.url));
-  const fresh: Episode[] = liveEpisodes
-    .filter((ep) => !known.has(ep.url))
-    .map((ep) => ({
-      title: ep.title,
-      date: ep.date,
-      description: ep.description,
-      url: ep.url,
-      thumbnail: ep.image,
-    }));
+  const fresh: Episode[] = liveEpisodes.map((ep) => ({
+    title: ep.title,
+    date: ep.date,
+    description: ep.description,
+    url: ep.url,
+    thumbnail: ep.image,
+  }));
 
   return [...fresh, ...curated];
 }
